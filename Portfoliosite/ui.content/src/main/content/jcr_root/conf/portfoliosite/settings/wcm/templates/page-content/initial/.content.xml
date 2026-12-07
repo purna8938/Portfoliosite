@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:template="/conf/portfoliosite/settings/wcm/templates/page-content"
+        jcr:primaryType="cq:PageContent"
+        sling:resourceType="portfoliosite/components/page">
+        <root
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="portfoliosite/components/container"
+            layout="responsiveGrid">
+            <container
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="portfoliosite/components/container"
+                layout="responsiveGrid">
+                <hero
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="ponsportfolio/components/hero"
+                    name="Purna sai kiran Ponnam"
+                    title="Full Stack Developer & Cloud Engineer"
+                    subtitle="I build scalable web applications and cloud-native solutions. Passionate about clean code, modern architectures, and delivering exceptional user experiences."
+                    ctaText="View My Work"
+                    ctaLink="#projects"
+                    secondaryCtaText="Get In Touch"
+                    secondaryCtaLink="#contact"
+                    linkedinUrl="https://linkedin.com/in/ponsportfolio"
+                    githubUrl="https://github.com/ponsportfolio"
+                    twitterUrl="https://twitter.com/ponsportfolio"
+                    email="hello@ponsportfolio.com"/>
+                <about
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="ponsportfolio/components/about"
+                    heading="About Me"
+                    subheading="Get to know me better"
+                    description="&lt;p&gt;I'm a passionate Full Stack Developer with over 5 years of experience building web applications and cloud infrastructure. My journey started with curiosity about how things work on the web, and it has evolved into a career focused on creating robust, scalable solutions.&lt;/p&gt;&lt;p&gt;I specialize in modern JavaScript frameworks, cloud platforms (AWS/Azure), and DevOps practices. I believe in writing clean, maintainable code and following best practices. When I'm not coding, you'll find me contributing to open-source projects, writing technical articles, or exploring new technologies.&lt;/p&gt;"
+                    skills="[\"JavaScript/TypeScript\", \"React\", \"Node.js\", \"Python\", \"AWS\", \"Docker\", \"Kubernetes\", \"PostgreSQL\", \"MongoDB\", \"GraphQL\", \"REST APIs\", \"CI/CD\", \"Terraform\", \"Git\"]"
+                    resumeLink="/content/dam/ponsportfolio/resume.pdf"/>
+                <experience
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="ponsportfolio/components/experience"
+                    heading="Experience"
+                    subheading="My professional journey"
+                    experiences="[{\"company\":\"TechCorp Inc.\",\"position\":\"Senior Full Stack Developer\",\"location\":\"San Francisco, CA (Remote)\",\"startDate\":\"2022-01\",\"endDate\":\"\",\"description\":\"Leading development of microservices architecture serving 1M+ users. Mentoring junior developers and driving technical decisions.\",\"technologies\":[\"React\",\"Node.js\",\"AWS\",\"PostgreSQL\",\"Docker\",\"Kubernetes\"]},{\"company\":\"StartupXYZ\",\"position\":\"Full Stack Developer\",\"location\":\"New York, NY\",\"startDate\":\"2020-03\",\"endDate\":\"2021-12\",\"description\":\"Built and maintained multiple client projects from concept to deployment. Implemented CI/CD pipelines and automated testing.\",\"technologies\":[\"Vue.js\",\"Python\",\"Django\",\"PostgreSQL\",\"AWS\",\"Terraform\"]},{\"company\":\"Digital Agency\",\"position\":\"Junior Web Developer\",\"location\":\"Austin, TX\",\"startDate\":\"2019-06\",\"endDate\":\"2020-02\",\"description\":\"Developed responsive websites and web applications for diverse clients. Collaborated with designers and project managers.\",\"technologies\":[\"JavaScript\",\"HTML/CSS\",\"WordPress\",\"PHP\",\"MySQL\"]}]"/>
+                <projects
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="ponsportfolio/components/projects"
+                    heading="Featured Projects"
+                    subheading="Some of my recent work"
+                    projects="[{\"title\":\"CloudTask - Task Management Platform\",\"description\":\"A full-featured task management application with real-time collaboration, project tracking, and team workflows.\",\"image\":\"/content/dam/ponsportfolio/projects/cloudtask.jpg\",\"liveUrl\":\"https://cloudtask.example.com\",\"githubUrl\":\"https://github.com/ponsportfolio/cloudtask\",\"technologies\":[\"React\",\"Node.js\",\"PostgreSQL\",\"WebSocket\",\"Docker\"],\"featured\":true},{\"title\":\"DevMetrics - Developer Analytics Dashboard\",\"description\":\"Analytics platform for engineering teams to track productivity metrics, code quality, and deployment frequency.\",\"image\":\"/content/dam/ponsportfolio/projects/devmetrics.jpg\",\"liveUrl\":\"https://devmetrics.example.com\",\"githubUrl\":\"https://github.com/ponsportfolio/devmetrics\",\"technologies\":[\"Vue.js\",\"Python\",\"FastAPI\",\"ClickHouse\",\"Kubernetes\"],\"featured\":true},{\"title\":\"SecureVault - Password Manager\",\"description\":\"End-to-end encrypted password manager with zero-knowledge architecture, biometric auth, and secure sharing.\",\"image\":\"/content/dam/ponsportfolio/projects/securevault.jpg\",\"liveUrl\":\"https://securevault.example.com\",\"githubUrl\":\"https://github.com/ponsportfolio/securevault\",\"technologies\":[\"React Native\",\"TypeScript\",\"Rust\",\"WebCrypto\",\"SQLite\"],\"featured\":false},{\"title\":\"API Gateway - Microservice Gateway\",\"description\":\"High-performance API gateway with rate limiting, authentication, request/response transformation, and observability.\",\"image\":\"/content/dam/ponsportfolio/projects/apigateway.jpg\",\"liveUrl\":\"\",\"githubUrl\":\"https://github.com/ponsportfolio/api-gateway\",\"technologies\":[\"Go\",\"gRPC\",\"Redis\",\"Prometheus\",\"Envoy\"],\"featured\":false}]"/>
+                <blog
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="ponsportfolio/components/blog"
+                    heading="Latest Articles"
+                    subheading="Thoughts on development, architecture, and technology"
+                    posts="[{\"title\":\"Building Scalable Microservices with Node.js and Kubernetes\",\"excerpt\":\"A deep dive into designing and deploying microservices that can handle millions of requests per day.\",\"image\":\"/content/dam/ponsportfolio/blog/microservices.jpg\",\"date\":\"2024-01-15\",\"category\":\"Architecture\",\"readTime\":\"12 min read\",\"url\":\"/blog/microservices-kubernetes\"},{\"title\":\"TypeScript Best Practices for Large-Scale Applications\",\"excerpt\":\"Essential patterns and practices for maintaining type safety and code quality in growing TypeScript codebases.\",\"image\":\"/content/dam/ponsportfolio/blog/typescript.jpg\",\"date\":\"2023-11-20\",\"category\":\"Development\",\"readTime\":\"8 min read\",\"url\":\"/blog/typescript-best-practices\"},{\"title\":\"Zero-Downtime Deployments with GitOps and ArgoCD\",\"excerpt\":\"How to implement GitOps workflows for safe, automated deployments with rollback capabilities.\",\"image\":\"/content/dam/ponsportfolio/blog/gitops.jpg\",\"date\":\"2023-09-10\",\"category\":\"DevOps\",\"readTime\":\"10 min read\",\"url\":\"/blog/gitops-argocd\"}]"
+                    viewAllLink="/blog"/>
+                <contact
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="ponsportfolio/components/contact"
+                    heading="Let's Work Together"
+                    subheading="Have a project in mind? I'd love to hear about it."
+                    description="&lt;p&gt;I'm always open to discussing new opportunities, interesting projects, or just chatting about technology. Whether you have a specific project in mind or just want to connect, feel free to reach out!&lt;/p&gt;"
+                    email="hello@ponsportfolio.com"
+                    linkedinUrl="https://linkedin.com/in/ponsportfolio"
+                    githubUrl="https://github.com/ponsportfolio"
+                    twitterUrl="https://twitter.com/ponsportfolio"
+                    location="San Francisco Bay Area"
+                    availability="Open to freelance & full-time opportunities"/>
+            </container>
+        </root>
+    </jcr:content>

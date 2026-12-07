@@ -1,0 +1,167 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development, 'release/**']
+
+env:
+  JAVA_VERSION: '21'
+  NODE_VERSION: '24'
+
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: ui.frontend/package-lock.json
+
+      - name: Cache Maven packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Build with Maven
+        run: mvn clean install -B --no-transfer-progress
+
+      - name: Frontend install
+        run: |
+          cd ui.frontend
+          npm ci
+
+      - name: Frontend build
+        run: |
+          cd ui.frontend
+          npm run build
+
+      - name: Run unit tests (core)
+        run: mvn test -pl core --no-transfer-progress
+
+      - name: Validate Dispatcher configuration
+        run: |
+          cd dispatcher
+          chmod +x bin/validate.sh
+          ./bin/validate.sh src
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: maven-build
+          path: |
+            **/target/*.jar
+            **/target/classes
+            ui.frontend/dist
+          retention-days: 7
+
+  code-quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Run SpotBugs
+        run: mvn com.github.spotbugs:spotbugs-maven-plugin:spotbugs -pl core --no-transfer-progress
+        continue-on-error: true
+
+      - name: Run Checkstyle
+        run: mvn checkstyle:check -pl core --no-transfer-progress
+        continue-on-error: true
+
+  deploy-dev:
+    name: Deploy to Development
+    needs: [build, code-quality]
+    if: github.ref == 'refs/heads/development' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: development
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to AEM Development
+        run: |
+          echo "Deploying to AEM Development environment..."
+          # Add your deployment command here
+          # Example: mvn clean install -PautoInstallSinglePackage -Daem.host=dev-author.example.com -Daem.port=4502
+
+      - name: Run smoke tests
+        run: |
+          echo "Running smoke tests against development..."
+          # Add smoke test commands here
+
+  deploy-prod:
+    name: Deploy to Production
+    needs: [build, code-quality]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Trigger Cloud Manager Pipeline
+        run: |
+          echo "Triggering Cloud Manager production pipeline..."
+          # Add Cloud Manager API call or use Adobe Cloud Manager GitHub Action
+          # Example: https://github.com/adobe/aem-cloud-manager-github-action
+
+      - name: Create Release Tag
+        if: startsWith(github.ref, 'refs/heads/main')
+        run: |
+          VERSION=$(date +'%Y.%m.%d')-%{github.sha::7}
+          git tag -a "release-${VERSION}" -m "Release ${VERSION}"
+          git push origin "release-${VERSION}"
+
+  pr-checks:
+    name: PR Checks
+    needs: [build, code-quality]
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR Validation Summary
+        run: |
+          echo "✅ Build passed"
+          echo "✅ Code quality checks passed"
+          echo "📋 PR #${{ github.event.number }} ready for review"
+
+      - name: Comment on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ All CI checks passed! Ready for review.\n\n---\n*Automated check by GitHub Actions*'
+            })

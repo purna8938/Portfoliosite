@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/conf/portfoliosite" mode="merge"/>
+    <filter root="/content/portfoliosite" mode="merge"/>
+    <filter root="/content/dam/portfoliosite" mode="merge">
+        <exclude pattern="/content/dam/portfoliosite(/.*)?"/>
+        <include pattern="/content/dam/portfoliosite/jcr:content(/.*)?"/>
+    </filter>
+    <filter root="/content/dam/portfoliosite/asset.jpg" mode="merge"/>
+    <filter root="/content/experience-fragments/portfoliosite" mode="merge"/>
+    <filter root="/content/dam/formsanddocuments-themes/portfoliosite" mode="merge"/>
+    <filter root="/content/dam/formsanddocuments-fdm/portfoliosite" mode="merge"/>
+    <filter root="/content/dam/portfoliosite/sample_logo.png" mode="merge"/>
+    <filter root="/content/dam/portfoliosite/sample_terms.png" mode="merge"/>
+    <filter root="/content/dam/portfoliosite/wknd_logo.png" mode="merge"/>
+</workspaceFilter>
+

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workspaceFilter version="1.0">
+    <filter root="/apps/portfoliosite/clientlibs"/>
+    <filter root="/apps/portfoliosite/components"/>
+    <filter root="/apps/portfoliosite/i18n"/>
+    <filter root="/apps/ponsportfolio/components"/>
+    <filter root="/apps/fd/af/themes" mode="merge"/>
+
+</workspaceFilter>
+

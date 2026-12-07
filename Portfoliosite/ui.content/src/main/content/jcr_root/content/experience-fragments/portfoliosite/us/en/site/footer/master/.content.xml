@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:primaryType="cq:Page">
+    <jcr:content
+        cq:tags="[]"
+        cq:template="/conf/portfoliosite/settings/wcm/templates/xf-web-variation"
+        cq:xfMasterVariation="{Boolean}true"
+        cq:xfVariantType="web"
+        jcr:primaryType="cq:PageContent"
+        jcr:title="Footer"
+        sling:resourceType="portfoliosite/components/xfpage">
+        <root
+            jcr:primaryType="nt:unstructured"
+            sling:resourceType="portfoliosite/components/container"
+            layout="responsiveGrid">
+            <container
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="ponsportfolio/components/container"
+                layout="responsiveGrid">
+                <text
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="portfoliosite/components/text"
+                    text="&lt;p&gt;&amp;copy; 2024 Purna sai kiran Ponnam. All rights reserved.&lt;/p&gt;&#xd;&#xa;&lt;p&gt;Built with AEM, React, and &amp;hearts;&lt;/p&gt;&#xd;&#xa;"
+                    textIsRich="true"/>
+                <text
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="portfoliosite/components/text"
+                    text="&lt;div class=&quot;footer__social&quot;&gt;&lt;a href=&quot;https://linkedin.com/in/ponsportfolio&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;LinkedIn&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://github.com/ponsportfolio&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;GitHub&lt;/a&gt; &amp;middot; &lt;a href=&quot;https://twitter.com/ponsportfolio&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Twitter&lt;/a&gt; &amp;middot; &lt;a href=&quot;mailto:hello@ponsportfolio.com&quot;&gt;Email&lt;/a&gt;&lt;/div&gt;"
+                    textIsRich="true"/>
+            </container>
+        </root>
+    </jcr:content>
