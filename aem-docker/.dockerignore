@@ -1,0 +1,47 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment files (sensitive)
+.env
+.env.local
+.env.*.local
+
+# Runtime files (large, not for image build context)
+runtime/aem-sdk-quickstart.jar
+runtime/license.properties
+
+# Build outputs
+*.log
+*.tmp
+
+# Docker
+docker-compose.override.yml
+compose.override.yml
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+
+# Scripts
+build-and-push.sh
+build-and-push.ps1
+
+# GitHub
+.github
+
+# Dispatcher config source (mounted at runtime, not built into image)
+dispatcher/config/src
+dispatcher/config/conf.d
+dispatcher/config/conf.dispatcher.d

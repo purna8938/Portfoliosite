@@ -1,0 +1,56 @@
+services:
+  author:
+    image: ${GHCR_USERNAME:+ghcr.io/${GHCR_USERNAME}/}aem-author:${AEM_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: docker/aem/Dockerfile
+      args:
+        JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE:-eclipse-temurin:21-jre}
+        AEM_HEAP_MB: ${AEM_AUTHOR_HEAP_MB:-4096}
+        AEM_SDK_PATH: ${AEM_SDK_PATH}
+    environment:
+      AEM_RUN_MODES: author,local
+      AEM_PORT: "${AEM_AUTHOR_PORT:-4502}"
+      JAVA_HEAP_MB: ${AEM_AUTHOR_HEAP_MB:-4096}
+    ports:
+      - "${AEM_AUTHOR_PORT:-4502}:${AEM_AUTHOR_PORT:-4502}"
+    volumes:
+      - author-data:/opt/aem/crx-quickstart
+      - ./runtime/license.properties:/opt/aem/license.properties:ro
+
+  publish:
+    image: ${GHCR_USERNAME:+ghcr.io/${GHCR_USERNAME}/}aem-publish:${AEM_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: docker/aem/Dockerfile
+      args:
+        JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE:-eclipse-temurin:21-jre}
+        AEM_HEAP_MB: ${AEM_PUBLISH_HEAP_MB:-4096}
+        AEM_SDK_PATH: ${AEM_SDK_PATH}
+    environment:
+      AEM_RUN_MODES: publish,local
+      AEM_PORT: "${AEM_PUBLISH_PORT:-4503}"
+      JAVA_HEAP_MB: ${AEM_PUBLISH_HEAP_MB:-4096}
+    ports:
+      - "${AEM_PUBLISH_PORT:-4503}:${AEM_PUBLISH_PORT:-4503}"
+    volumes:
+      - publish-data:/opt/aem/crx-quickstart
+      - ./runtime/license.properties:/opt/aem/license.properties:ro
+
+  dispatcher:
+    image: ${GHCR_USERNAME:+ghcr.io/${GHCR_USERNAME}/}aem-dispatcher:${AEM_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: dispatcher/Dockerfile
+      args:
+        DISPATCHER_BASE_IMAGE: ${DISPATCHER_BASE_IMAGE:?Set DISPATCHER_BASE_IMAGE in .env to the matching Adobe Dispatcher SDK image}
+    ports:
+      - "${DISPATCHER_PORT:-8080}:80"
+    volumes:
+      - ./dispatcher/config:/mnt/var/www/html:ro
+    depends_on:
+      - publish
+
+volumes:
+  author-data:
+  publish-data:

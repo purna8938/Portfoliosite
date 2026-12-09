@@ -1,0 +1,138 @@
+name: Build and Push AEM Docker Images
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      push_to_ghcr:
+        description: 'Push to GHCR (requires GHCR_TOKEN secret)'
+        type: boolean
+        default: false
+
+env:
+  # Default values, can be overridden by repository variables/secrets
+  GHCR_USERNAME: ${{ github.repository_owner }}
+  AEM_IMAGE_TAG: local
+
+jobs:
+  build:
+    name: Build AEM Images
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write  # Required for pushing to GHCR
+      attestations: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request' && (github.event.inputs.push_to_ghcr == 'true' || github.ref_type == 'tag')
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Load environment variables
+        run: |
+          if [[ -f .env.example ]]; then
+            # Export all variables from .env.example as defaults
+            set -a
+            source .env.example
+            set +a
+          fi
+          # Override with GitHub secrets/variables if available
+          echo "GHCR_USERNAME=${{ env.GHCR_USERNAME }}" >> $GITHUB_ENV
+          echo "AEM_IMAGE_TAG=${{ github.ref_type == 'tag' && github.ref_name || 'local' }}" >> $GITHUB_ENV
+
+      - name: Validate required secrets
+        run: |
+          if [[ -z "${{ secrets.AEM_SDK_JAR }}" ]]; then
+            echo "::warning::AEM_SDK_JAR secret not set. Build will fail without SDK."
+          fi
+          if [[ -z "${{ secrets.DISPATCHER_BASE_IMAGE }}" ]]; then
+            echo "::warning::DISPATCHER_BASE_IMAGE secret not set."
+          fi
+          if [[ -z "${{ secrets.AEM_LICENSE_PROPERTIES }}" ]]; then
+            echo "::warning::AEM_LICENSE_PROPERTIES secret not set."
+          fi
+
+      - name: Prepare AEM SDK
+        if: env.AEM_SDK_JAR != ''
+        run: |
+          mkdir -p runtime
+          echo "${{ secrets.AEM_SDK_JAR }}" | base64 -d > runtime/aem-sdk-quickstart.jar
+          echo "${{ secrets.AEM_LICENSE_PROPERTIES }}" > runtime/license.properties
+        env:
+          AEM_SDK_JAR: ${{ secrets.AEM_SDK_JAR }}
+          AEM_LICENSE_PROPERTIES: ${{ secrets.AEM_LICENSE_PROPERTIES }}
+
+      - name: Prepare Dispatcher Base Image
+        if: env.DISPATCHER_BASE_IMAGE != ''
+        run: |
+          echo "DISPATCHER_BASE_IMAGE=${{ secrets.DISPATCHER_BASE_IMAGE }}" >> $GITHUB_ENV
+        env:
+          DISPATCHER_BASE_IMAGE: ${{ secrets.DISPATCHER_BASE_IMAGE }}
+
+      - name: Build images
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/aem/Dockerfile
+          push: false
+          tags: |
+            local/aem-author:${{ env.AEM_IMAGE_TAG }}
+            local/aem-publish:${{ env.AEM_IMAGE_TAG }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            JAVA_RUNTIME_IMAGE=${{ env.JAVA_RUNTIME_IMAGE }}
+            AEM_HEAP_MB=${{ env.AEM_AUTHOR_HEAP_MB }}
+
+      - name: Build Dispatcher image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: dispatcher/Dockerfile
+          push: false
+          tags: local/aem-dispatcher:${{ env.AEM_IMAGE_TAG }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            DISPATCHER_BASE_IMAGE=${{ env.DISPATCHER_BASE_IMAGE }}
+
+      - name: Push to GHCR
+        if: github.event_name != 'pull_request' && (github.event.inputs.push_to_ghcr == 'true' || github.ref_type == 'tag')
+        run: |
+          TAG="${{ env.AEM_IMAGE_TAG }}"
+          for service in author publish dispatcher; do
+            LOCAL_IMAGE="local/aem-${service}:${TAG}"
+            GHCR_IMAGE="ghcr.io/${{ env.GHCR_USERNAME }}/aem-${service}:${TAG}"
+
+            docker tag "$LOCAL_IMAGE" "$GHCR_IMAGE"
+            docker push "$GHCR_IMAGE"
+
+            # Also push with 'latest' tag for non-tag builds
+            if [[ "${{ github.ref_type }}" != "tag" ]]; then
+              docker tag "$LOCAL_IMAGE" "ghcr.io/${{ env.GHCR_USERNAME }}/aem-${service}:latest"
+              docker push "ghcr.io/${{ env.GHCR_USERNAME }}/aem-${service}:latest"
+            fi
+          done
+
+      - name: Output image digests
+        if: github.event_name != 'pull_request' && (github.event.inputs.push_to_ghcr == 'true' || github.ref_type == 'tag')
+        run: |
+          echo "Images pushed to GHCR:"
+          for service in author publish dispatcher; do
+            echo "  ghcr.io/${{ env.GHCR_USERNAME }}/aem-${service}:${{ env.AEM_IMAGE_TAG }}"
+          done
