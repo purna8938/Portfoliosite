@@ -4,6 +4,9 @@
 .env.*.local
 
 # Runtime files (large, generated, licensed)
+runtime/author/
+runtime/publish/
+runtime/extracted/
 runtime/aem-sdk-quickstart.jar
 runtime/license.properties
 runtime/dispatcher-sdk/

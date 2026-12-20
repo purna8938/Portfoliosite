@@ -13,7 +13,7 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-package com.ponsportfolio.portfoliosite.core.schedulers;
+package com.ponsportfolio.ponsportfolio.core.schedulers;
 
 import java.util.List;
 

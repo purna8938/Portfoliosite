@@ -38,7 +38,20 @@ class HeroModelTest {
 
     @BeforeEach
     public void setup() {
-        Resource resource = context.create().resource("/content/hero", "sling:resourceType", "ponsportfolio/components/hero");
+        Resource resource = context.create().resource("/content/hero",
+            "sling:resourceType", "ponsportfolio/components/hero",
+            "name", "Test Name",
+            "title", "Test Title",
+            "subtitle", "Test Subtitle",
+            "ctaText", "Test CTA",
+            "ctaLink", "/test",
+            "secondaryCtaText", "Secondary",
+            "secondaryCtaLink", "/secondary",
+            "profileImage", "/image.jpg",
+            "linkedinUrl", "https://linkedin.com",
+            "githubUrl", "https://github.com",
+            "twitterUrl", "https://twitter.com",
+            "email", "test@test.com");
         context.currentResource(resource);
 
         hero = resource.adaptTo(HeroModel.class);
@@ -51,19 +64,6 @@ class HeroModelTest {
 
     @Test
     void testGetters() {
-        context.currentResource().getValueMap().put("name", "Test Name");
-        context.currentResource().getValueMap().put("title", "Test Title");
-        context.currentResource().getValueMap().put("subtitle", "Test Subtitle");
-        context.currentResource().getValueMap().put("ctaText", "Test CTA");
-        context.currentResource().getValueMap().put("ctaLink", "/test");
-        context.currentResource().getValueMap().put("secondaryCtaText", "Secondary");
-        context.currentResource().getValueMap().put("secondaryCtaLink", "/secondary");
-        context.currentResource().getValueMap().put("profileImage", "/image.jpg");
-        context.currentResource().getValueMap().put("linkedinUrl", "https://linkedin.com");
-        context.currentResource().getValueMap().put("githubUrl", "https://github.com");
-        context.currentResource().getValueMap().put("twitterUrl", "https://twitter.com");
-        context.currentResource().getValueMap().put("email", "test@test.com");
-
         assertEquals("Test Name", hero.getName());
         assertEquals("Test Title", hero.getTitle());
         assertEquals("Test Subtitle", hero.getSubtitle());

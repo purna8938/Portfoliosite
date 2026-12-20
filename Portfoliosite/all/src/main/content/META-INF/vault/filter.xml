@@ -16,6 +16,9 @@
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~-->
 <workspaceFilter version="1.0">
     <filter root="/apps/portfoliosite-packages"/>
+    <filter root="/apps/ponsportfolio-packages"/>
+    <filter root="/apps/ponsportfolio-packages/application/install"/>
+    <filter root="/apps/ponsportfolio-packages/content/install"/>
     <filter root="/apps/portfoliosite-vendor-packages"/>
 </workspaceFilter>
 

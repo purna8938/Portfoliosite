@@ -18,7 +18,9 @@ Thumbs.db
 .env.*.local
 
 # Runtime files (large, not for image build context)
-runtime/aem-sdk-quickstart.jar
+# Note: runtime/author/*.jar and runtime/publish/*.jar are required by docker/aem/Dockerfile COPY
+runtime/extracted
+runtime/*.zip
 runtime/license.properties
 
 # Build outputs

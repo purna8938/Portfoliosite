@@ -7,16 +7,18 @@ services:
       args:
         JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE:-eclipse-temurin:21-jre}
         AEM_HEAP_MB: ${AEM_AUTHOR_HEAP_MB:-4096}
-        AEM_SDK_PATH: ${AEM_SDK_PATH}
+        AEM_ROLE: author
+        AEM_PORT: ${AEM_AUTHOR_PORT:-4502}
     environment:
       AEM_RUN_MODES: author,local
       AEM_PORT: "${AEM_AUTHOR_PORT:-4502}"
+      AEM_DEBUG_PORT: "${AEM_AUTHOR_DEBUG_PORT:-5005}"
       JAVA_HEAP_MB: ${AEM_AUTHOR_HEAP_MB:-4096}
     ports:
       - "${AEM_AUTHOR_PORT:-4502}:${AEM_AUTHOR_PORT:-4502}"
+      - "${AEM_AUTHOR_DEBUG_PORT:-5005}:${AEM_AUTHOR_DEBUG_PORT:-5005}"
     volumes:
-      - author-data:/opt/aem/crx-quickstart
-      - ./runtime/license.properties:/opt/aem/license.properties:ro
+      - author-data:/opt/aem/author/crx-quickstart
 
   publish:
     image: ${GHCR_USERNAME:+ghcr.io/${GHCR_USERNAME}/}aem-publish:${AEM_IMAGE_TAG:-local}
@@ -26,16 +28,18 @@ services:
       args:
         JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE:-eclipse-temurin:21-jre}
         AEM_HEAP_MB: ${AEM_PUBLISH_HEAP_MB:-4096}
-        AEM_SDK_PATH: ${AEM_SDK_PATH}
+        AEM_ROLE: publish
+        AEM_PORT: ${AEM_PUBLISH_PORT:-4503}
     environment:
       AEM_RUN_MODES: publish,local
       AEM_PORT: "${AEM_PUBLISH_PORT:-4503}"
+      AEM_DEBUG_PORT: "${AEM_PUBLISH_DEBUG_PORT:-5006}"
       JAVA_HEAP_MB: ${AEM_PUBLISH_HEAP_MB:-4096}
     ports:
       - "${AEM_PUBLISH_PORT:-4503}:${AEM_PUBLISH_PORT:-4503}"
+      - "${AEM_PUBLISH_DEBUG_PORT:-5006}:${AEM_PUBLISH_DEBUG_PORT:-5006}"
     volumes:
-      - publish-data:/opt/aem/crx-quickstart
-      - ./runtime/license.properties:/opt/aem/license.properties:ro
+      - publish-data:/opt/aem/publish/crx-quickstart
 
   dispatcher:
     image: ${GHCR_USERNAME:+ghcr.io/${GHCR_USERNAME}/}aem-dispatcher:${AEM_IMAGE_TAG:-local}

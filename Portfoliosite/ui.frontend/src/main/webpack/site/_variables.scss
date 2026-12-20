@@ -58,7 +58,7 @@ $color-secondary:       #0EA5E9;      // Sky-500
 $color-accent:          #F59E0B;      // Amber-500
 $color-accent-hover:    #D97706;      // Amber-600
 
-$color-success:         #10B981;      // Emerald-500
+$color-success:         #10B981;      // Emerald-501
 $color-warning:         #F59E0B;      // Amber-500
 $color-error:           #EF4444;      // Red-500
 
@@ -76,6 +76,9 @@ $color-text-link:       $color-primary;
 $color-border-light:    #E2E8F0;      // Slate-200
 $color-border-medium:   #CBD5E1;      // Slate-300
 $color-border-focus:    $color-primary;
+$color-foreground:      #0F172A;      // Slate-950
+$color-link:            $color-primary;
+$color-background:      $color-bg-primary;
 
 $color-shadow-sm:       0 1px 2px 0 rgb(0 0 0 / 0.05);
 $color-shadow-md:       0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
@@ -108,6 +111,9 @@ $color-text-link-dark:       $color-primary-dark;
 $color-border-light-dark:    #334155;      // Slate-700
 $color-border-medium-dark:   #475569;      // Slate-600
 $color-border-focus-dark:    $color-primary-dark;
+$color-foreground-dark:      #F8FAFC;      // Slate-50
+$color-link-dark:            $color-primary-dark;
+$color-background-dark:      $color-bg-primary-dark;
 
 $color-shadow-sm-dark:       0 1px 2px 0 rgb(0 0 0 / 0.3);
 $color-shadow-md-dark:       0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
